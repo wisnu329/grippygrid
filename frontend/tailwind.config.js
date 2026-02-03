@@ -13,6 +13,10 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			'racing-black': '#000000',
+  			'asphalt-gray': '#2D2D2D',
+  			'racing-yellow': '#FFD600',
+  			'white-flag': '#FFFFFF',
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
