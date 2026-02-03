@@ -1,34 +1,503 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+/* Custom Colors */
+:root {
+  --racing-black: #000000;
+  --asphalt-gray: #2D2D2D;
+  --racing-yellow: #FFD600;
+  --white-flag: #FFFFFF;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-color: var(--racing-black);
+  color: var(--white-flag);
+  overflow-x: hidden;
 }
 
-.App-link {
-    color: #61dafb;
+/* Typography */
+.hero-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  font-weight: 400;
 }
 
-@keyframes App-logo-spin {
-    from {
-        transform: rotate(0deg);
-    }
-    to {
-        transform: rotate(360deg);
-    }
+.section-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* Navigation */
+.nav-link {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--white-flag);
+  background: none;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  padding: 0.5rem 0;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--racing-yellow);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--racing-yellow);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.mobile-nav-link {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--white-flag);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.75rem 0;
+  width: 100%;
+  text-align: left;
+  transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.mobile-nav-link:hover {
+  color: var(--racing-yellow);
+  padding-left: 0.5rem;
+}
+
+/* Buttons */
+.racing-cta {
+  position: relative;
+  padding: 1rem 2.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--racing-black);
+  background-color: var(--racing-yellow);
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.racing-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 214, 0, 0.3);
+}
+
+.racing-cta:active {
+  transform: translateY(0);
+}
+
+.racing-cta-bg {
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.racing-cta:hover .racing-cta-bg {
+  left: 100%;
+}
+
+.secondary-cta {
+  padding: 1rem 2.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-flag);
+  background-color: transparent;
+  border: 2px solid var(--white-flag);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.secondary-cta:hover {
+  background-color: var(--white-flag);
+  color: var(--racing-black);
+  border-color: var(--white-flag);
+}
+
+/* Product Cards */
+.product-card {
+  background-color: var(--asphalt-gray);
+  padding: 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(255, 214, 0, 0.2);
+}
+
+.product-cta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--racing-black);
+  background-color: var(--racing-yellow);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, gap 0.2s ease;
+}
+
+.product-cta:hover {
+  background-color: #FFE033;
+  gap: 0.75rem;
+}
+
+.product-cta.added {
+  background-color: #22c55e;
+  color: white;
+}
+
+/* Feature Cards */
+.feature-card {
+  background-color: var(--racing-black);
+  padding: 2rem;
+  position: relative;
+  transition: transform 0.3s ease;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+}
+
+.feature-icon-wrapper {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--asphalt-gray);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.feature-card:hover .feature-icon-wrapper {
+  background-color: var(--racing-yellow);
+  transform: rotate(5deg);
+}
+
+.feature-icon {
+  color: var(--racing-yellow);
+  transition: color 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+  color: var(--racing-black);
+}
+
+.feature-accent {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--racing-yellow);
+  transition: width 0.3s ease;
+}
+
+.feature-card:hover .feature-accent {
+  width: 100%;
+}
+
+/* DNA Cards */
+.dna-card {
+  background: linear-gradient(135deg, var(--asphalt-gray) 0%, var(--racing-black) 100%);
+  padding: 2rem;
+  position: relative;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+  border-left: 3px solid transparent;
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.dna-card:hover {
+  border-left-color: var(--racing-yellow);
+  transform: translateX(8px);
+}
+
+.dna-accent {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 3px;
+  height: 0;
+  background-color: var(--racing-yellow);
+  transition: height 0.3s ease;
+}
+
+.dna-card:hover .dna-accent {
+  height: 100%;
+}
+
+/* Community */
+.community-image-card {
+  aspect-ratio: 1;
+  overflow: hidden;
+  position: relative;
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+  cursor: pointer;
+}
+
+.community-image-card img {
+  transition: transform 0.5s ease;
+}
+
+.community-image-card:hover img {
+  transform: scale(1.1);
+}
+
+.community-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.community-image-card:hover .community-overlay {
+  opacity: 1;
+}
+
+/* Testimonials */
+.testimonial-card {
+  background-color: var(--racing-black);
+  padding: 2rem;
+  border-left: 3px solid var(--racing-yellow);
+  opacity: 0;
+  animation: fadeInUp 0.6s ease forwards;
+  transition: transform 0.3s ease, border-left-width 0.3s ease;
+}
+
+.testimonial-card:hover {
+  transform: translateX(4px);
+  border-left-width: 6px;
+}
+
+/* Cart */
+.cart-slide-in {
+  animation: slideInRight 0.3s ease forwards;
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.cart-item {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: var(--asphalt-gray);
+  transition: background-color 0.2s ease;
+}
+
+.cart-item:hover {
+  background-color: #3a3a3a;
+}
+
+/* Newsletter Input */
+.newsletter-input {
+  width: 100%;
+  padding: 1rem 1rem 1rem 3rem;
+  font-size: 1rem;
+  background-color: var(--asphalt-gray);
+  border: 2px solid transparent;
+  color: var(--white-flag);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.newsletter-input:focus {
+  outline: none;
+  border-color: var(--racing-yellow);
+  background-color: rgba(45, 45, 45, 0.8);
+}
+
+.newsletter-input::placeholder {
+  color: #6b7280;
+}
+
+/* Footer */
+.footer-link {
+  color: #9ca3af;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover {
+  color: var(--racing-yellow);
+}
+
+.footer-social-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--asphalt-gray);
+  color: var(--white-flag);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-social-icon:hover {
+  background-color: var(--racing-yellow);
+  color: var(--racing-black);
+  transform: translateY(-2px);
+}
+
+/* Speed Lines */
+.speed-line {
+  position: absolute;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--racing-yellow), transparent);
+  animation: speedLine 2s ease-in-out infinite;
+}
+
+@keyframes speedLine {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Patterns */
+.grid-pattern {
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(var(--racing-yellow) 1px, transparent 1px),
+    linear-gradient(90deg, var(--racing-yellow) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.checkered-pattern {
+  width: 100%;
+  height: 100%;
+  background-image:
+    linear-gradient(45deg, var(--asphalt-gray) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--asphalt-gray) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--asphalt-gray) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--asphalt-gray) 75%);
+  background-size: 40px 40px;
+  background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.stat-item {
+  opacity: 0;
+  animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection */
+::selection {
+  background-color: var(--racing-yellow);
+  color: var(--racing-black);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--racing-black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--asphalt-gray);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--racing-yellow);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  
+  .section-title {
+    font-size: 2.5rem;
+  }
 }
