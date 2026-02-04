@@ -63,6 +63,15 @@ async def health_check():
 async def root():
     return {"message": "Hello World"}
 
+@api_router.get("/health")
+async def api_health_check():
+    """API health check endpoint"""
+    return {
+        "status": "healthy",
+        "service": "grippygrid-api",
+        "message": "API is running"
+    }
+
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
     status_dict = input.model_dump()
